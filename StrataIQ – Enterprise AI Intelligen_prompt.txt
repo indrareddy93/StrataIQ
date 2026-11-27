@@ -1,0 +1,1240 @@
+StrataIQ – Enterprise AI Intelligence & Operations Platform
+Selected project name
+Advanced AI + Full-Stack Project
+Yes! StrataIQ is a strong name for this project.
+I would position StrataIQ as a production-grade enterprise AI SaaS platform that combines RAG, AI agents, MCP, intelligent automation, business analytics, and enterprise integrations.
+The idea is not simply to build an AI chatbot. The goal is to build a complete enterprise product that demonstrates your capabilities as a Python Full-Stack Developer and AI Engineer.
+I'm going to prepare a comprehensive master development prompt that you can give to Claude Code, Cursor, or another AI coding assistant. It will explain the product, architecture, modules, database, technologies, development sequence, security, testing, deployment, and expected deliverables.
+StrataIQ
+ENTERPRISE AI PLATFORM
+Project
+Enterprise AI Intelligence & Operations Platform
+Connect knowledge. Orchestrate intelligence. Automate operations.
+Agentic AI
+Advanced RAG
+MCP Integrations
+Automation
+AI Analytics
+Enterprise Security
+Project positioning
+A multi-tenant, enterprise-grade AI platform that enables organizations to search internal knowledge, interact with business systems, execute intelligent workflows, analyze business data, and automate operations through secure AI agents.
+1. Complete master development prompt
+I've structured this as a project specification and implementation instruction. You can copy the entire prompt into Claude Code or Cursor.
+MASTER PROJECT DEVELOPMENT PROMPT
+STRATAIQ
+Enterprise AI Intelligence & Operations Platform
+Project Category: Enterprise SaaS / AI / Python Full-Stack / Agentic AI / RAG / MCP
+Project Level: Advanced, Production-Grade Enterprise Application
+Primary Objective: Design, develop, test, document, and deploy a complete enterprise AI platform using modern Python full-stack technologies and production-ready AI engineering practices.
+1. PROJECT OVERVIEW
+I want to build a complete, modern, enterprise-grade AI-powered application named StrataIQ – Enterprise AI Intelligence & Operations Platform.
+StrataIQ should be a centralized intelligent platform that connects an organization's internal knowledge, documents, databases, APIs, business applications, and operational workflows through AI.
+The platform should allow employees and administrators to interact with organizational information using natural language, retrieve accurate information from internal knowledge bases, execute authorized business operations through AI agents, analyze organizational data, and automate repetitive workflows.
+This should NOT be a basic chatbot or a simple RAG demonstration.
+It must be developed as a real-world enterprise SaaS product with:
+Modern full-stack architecture.
+Scalable Python backend.
+Modern React frontend.
+Advanced Retrieval-Augmented Generation (RAG).
+Agentic AI and multi-agent orchestration.
+Model Context Protocol (MCP) integrations.
+Intelligent workflow automation.
+Natural-language-to-SQL analytics.
+Multi-tenant architecture.
+Role-based access control.
+Enterprise security.
+Background processing.
+Observability and AI evaluation.
+Automated testing.
+Cloud deployment.
+The final application should demonstrate strong Python backend engineering, frontend engineering, database design, AI integration, system architecture, cloud infrastructure, and production engineering.
+2. PRODUCT VISION
+StrataIQ should act as an intelligent operational layer between employees and enterprise systems.
+Imagine an organization with multiple departments:
+Human Resources.
+Information Technology.
+Finance.
+Operations.
+Administration.
+Engineering.
+Management.
+Each department has different documents, databases, business applications, and operational processes.
+Currently, employees must manually search documents, contact other departments, access multiple applications, and perform repetitive operations.
+StrataIQ should simplify these activities through a centralized AI-powered interface.
+Users should be able to:
+Ask questions about internal company documents.
+Search information across multiple knowledge sources.
+Retrieve authorized employee and organizational information.
+Analyze business datasets.
+Generate reports and summaries.
+Execute authorized operations using AI tools.
+Create and automate business workflows.
+Connect external services through MCP.
+Monitor AI executions and workflow history.
+Manage users, permissions, integrations, and organizational knowledge.
+The platform should support both informational requests and action-oriented requests.
+For example:
+User:
+"Summarize the company's work-from-home policy."
+The system should retrieve relevant documents and produce an answer with citations.
+User:
+"Show me all pending leave requests for this month."
+The system should invoke an authorized business-data tool and return the results.
+User:
+"Prepare a report of pending leave requests and send it to HR."
+The system should retrieve the information, generate the report, request confirmation, and send it only after approval.
+3. TECHNOLOGY STACK
+Use the following technology stack as the initial architectural baseline.
+Frontend
+React.
+TypeScript.
+Vite.
+Tailwind CSS.
+A reusable component library.
+React Router.
+TanStack Query.
+Zustand or an equivalent lightweight state manager.
+Recharts for analytics.
+React Flow for workflow visualization.
+WebSocket or Server-Sent Events for streaming.
+Frontend requirements:
+Modern enterprise SaaS interface.
+Responsive layouts.
+Reusable components.
+Clean dashboards.
+Accessible UI.
+Proper loading, error, and empty states.
+Real-time AI response streaming.
+Interactive charts.
+Workflow visualization.
+Dark and light themes.
+Backend
+Python 3.12+ or another currently supported stable version.
+FastAPI.
+Pydantic.
+SQLAlchemy 2.x.
+Alembic.
+REST APIs.
+WebSockets or SSE.
+Async programming where appropriate.
+Backend responsibilities:
+Authentication.
+Authorization.
+Business logic.
+Tenant management.
+AI orchestration.
+Document processing.
+RAG operations.
+MCP client management.
+Workflow execution.
+Analytics.
+Audit logging.
+Database and Storage
+PostgreSQL as the primary relational database.
+pgvector for vector embeddings.
+Redis for caching and transient state.
+AWS S3 for document and object storage.
+Use PostgreSQL as the source of truth for transactional business data.
+Do not use the vector database as a replacement for relational storage.
+AI and LLM
+Use an abstraction layer that supports multiple LLM providers.
+Potential providers:
+OpenAI.
+Anthropic.
+Other compatible model providers.
+Requirements:
+Model configuration.
+Provider selection.
+API key management.
+Token usage tracking.
+Cost tracking.
+Model-specific settings.
+Error handling.
+Retry and timeout management.
+Streaming responses.
+Never hardcode API keys or model credentials.
+RAG and AI orchestration
+LangGraph for agent orchestration.
+LlamaIndex or LangChain for appropriate retrieval components.
+Embedding models.
+pgvector.
+Hybrid search.
+Reranking.
+Retrieval evaluation.
+Select frameworks based on actual requirements rather than using multiple frameworks unnecessarily.
+MCP
+Official Python MCP SDK.
+FastMCP where appropriate.
+MCP clients.
+Custom MCP servers.
+Tool discovery.
+Tool invocation.
+Resource exposure.
+Prompt templates.
+Authentication and authorization.
+Background Processing
+Celery.
+Redis.
+Scheduled jobs.
+Retry mechanisms.
+Task monitoring.
+Deployment and DevOps
+Docker.
+Docker Compose.
+AWS.
+GitHub Actions.
+Nginx where appropriate.
+OpenTelemetry.
+Langfuse or equivalent AI observability platform.
+Keep the architecture modular so components can be scaled independently when necessary.
+4. CORE APPLICATION MODULES
+Build StrataIQ as a collection of independent but integrated modules.
+MODULE 1: Authentication and Organization Management
+Develop a complete authentication and multi-tenant organization system.
+Features:
+User registration.
+Login and logout.
+JWT-based authentication.
+Refresh-token handling.
+Password reset.
+Email verification.
+Organization creation.
+Organization invitations.
+User management.
+Department management.
+Role management.
+Permission management.
+Session management.
+Roles should initially include:
+Super Admin.
+Organization Admin.
+Department Admin.
+Manager.
+Employee.
+Read-only User.
+Requirements:
+Every organization must have isolated data.
+Users must only access resources belonging to authorized organizations.
+Enforce permissions at the backend.
+Never rely only on frontend route restrictions.
+Maintain audit records for sensitive operations.
+Implement RBAC with a flexible permission model instead of hardcoding role checks throughout the application.
+MODULE 2: Intelligent Knowledge Management
+Create a complete document management and enterprise knowledge system.
+Supported formats:
+PDF.
+DOCX.
+TXT.
+Markdown.
+CSV.
+XLSX.
+Features:
+Document upload.
+Multiple file uploads.
+Document categorization.
+Department-based organization.
+Metadata extraction.
+Document versioning.
+Document status tracking.
+Document deletion.
+Document reprocessing.
+Processing history.
+Document ingestion pipeline:
+User uploads a document.
+Validate file type and size.
+Store the original document in S3.
+Extract text and metadata.
+Clean and normalize extracted content.
+Split content into meaningful chunks.
+Generate embeddings.
+Store chunks and vectors in PostgreSQL with pgvector.
+Store source and access metadata.
+Mark the document as successfully indexed.
+Include:
+Chunking strategies.
+Configurable chunk sizes.
+Chunk overlap.
+Metadata filtering.
+Document-level permissions.
+Duplicate detection.
+Failed-document retry.
+Background processing.
+Document ingestion must run asynchronously for large files.
+MODULE 3: Advanced RAG Engine
+Build a production-oriented RAG engine.
+Implement:
+Semantic search.
+Keyword search.
+Hybrid retrieval.
+Metadata filtering.
+Department-based filtering.
+Document permission filtering.
+Query rewriting.
+Context construction.
+Reranking.
+Source attribution.
+Citation generation.
+Context-window management.
+Expected question-answering flow:
+Receive the user's question.
+Validate the user's identity and permissions.
+Identify the relevant organization and knowledge scope.
+Rewrite the query when necessary.
+Retrieve relevant chunks.
+Apply metadata and access filters.
+Rerank retrieved results.
+Construct the final context.
+Send the context to the selected LLM.
+Generate the response.
+Attach source citations.
+Record retrieval and generation metrics.
+The system must avoid presenting unsupported information as facts.
+If sufficient information is unavailable, the AI should clearly communicate that limitation.
+Provide a configurable RAG evaluation framework.
+Measure:
+Retrieval precision.
+Retrieval recall.
+Context relevance.
+Answer faithfulness.
+Citation correctness.
+Response latency.
+MODULE 4: AI Assistant and Conversational Interface
+Build a polished conversational AI interface.
+Features:
+Multiple conversations.
+Conversation history.
+Conversation search.
+Message streaming.
+Markdown rendering.
+Code blocks.
+Source citations.
+File attachments.
+Feedback on AI responses.
+Conversation deletion.
+Conversation titles.
+Context-aware follow-up questions.
+The assistant should support:
+Knowledge-based questions.
+Business data questions.
+Tool-based operations.
+Workflow initiation.
+Analytical requests.
+Use a routing layer to determine which capability should handle each request.
+Do not send every question to an agent unnecessarily.
+Simple knowledge questions should use RAG directly when appropriate.
+MODULE 5: Agentic AI and Multi-Agent Orchestration
+Build an agent orchestration engine using LangGraph.
+The platform should support specialized agents.
+Initial agents:
+A. Knowledge Agent
+Responsibilities:
+Retrieve internal information.
+Search documents.
+Summarize documents.
+Answer knowledge questions.
+Provide citations.
+B. Data Analyst Agent
+Responsibilities:
+Understand business-data questions.
+Generate SQL queries.
+Validate queries.
+Execute approved read-only queries.
+Analyze results.
+Generate charts and summaries.
+C. Workflow Agent
+Responsibilities:
+Understand business tasks.
+Break tasks into smaller steps.
+Identify required tools.
+Execute authorized steps.
+Track execution state.
+Handle failures.
+D. Research Agent
+Responsibilities:
+Search permitted information sources.
+Collect relevant information.
+Compare information.
+Produce structured reports.
+E. Supervisor / Orchestrator Agent
+Responsibilities:
+Understand the overall request.
+Select the appropriate specialized agent.
+Delegate tasks.
+Coordinate results.
+Manage workflow state.
+Return the final response.
+Implement:
+State management.
+Tool calling.
+Structured outputs.
+Timeouts.
+Retry policies.
+Execution limits.
+Human-in-the-loop approval.
+Error recovery.
+Agent execution logs.
+Avoid uncontrolled autonomous execution.
+Every agent must have explicitly defined permissions and available tools.
+MODULE 6: MCP Integration Hub
+Develop MCP as an independent integration layer.
+Use the official Python MCP SDK and FastMCP where suitable.
+Create custom MCP servers that expose approved business functionality.
+Initial MCP servers:
+PostgreSQL MCP Server
+Tools:
+get_table_schema.
+list_allowed_tables.
+execute_readonly_query.
+get_record_details.
+get_aggregated_statistics.
+HR MCP Server
+Tools:
+get_employee_details.
+get_leave_balance.
+get_attendance_summary.
+list_pending_leave_requests.
+create_leave_request.
+Document MCP Server
+Tools:
+search_documents.
+get_document_metadata.
+retrieve_document_content.
+summarize_document.
+Notification MCP Server
+Tools:
+send_email.
+create_notification.
+get_notification_status.
+MCP requirements:
+Tool discovery.
+Tool descriptions.
+Input validation.
+Structured tool arguments.
+Authentication.
+Authorization.
+Error handling.
+Execution timeout.
+Audit logging.
+Tool-level permissions.
+Support MCP resources and prompt templates where useful.
+The MCP servers must not directly expose unrestricted database access.
+AI must only discover and invoke tools authorized for the current user.
+Maintain a separation between MCP clients, MCP servers, and the business services they invoke.
+Existing REST APIs should remain usable by traditional frontend and external application clients.
+MCP should complement existing APIs rather than replace them.
+MODULE 7: AI Workflow Automation Engine
+Build a visual workflow automation system.
+Allow authorized users to create workflows containing multiple steps.
+Example workflow:
+"When a new employee joins, prepare an onboarding checklist, retrieve relevant onboarding documents, and notify the HR department."
+Workflow components:
+Trigger.
+Condition.
+AI task.
+API call.
+MCP tool call.
+Document retrieval.
+Data transformation.
+Human approval.
+Notification.
+Final output.
+Features:
+Visual workflow builder using React Flow.
+Node configuration.
+Workflow validation.
+Workflow versioning.
+Execution history.
+Workflow status.
+Retry handling.
+Failure notifications.
+Manual execution.
+Scheduled execution.
+Approval checkpoints.
+Use Celery for suitable background tasks and persistent workflow execution state.
+Do not rely on in-memory state for long-running workflows.
+MODULE 8: Natural Language to SQL and AI Analytics
+Develop a controlled AI analytics module.
+Example user request:
+"Show monthly employee attendance trends for the last six months."
+Execution:
+Understand the user's request.
+Identify authorized database tables.
+Retrieve relevant schema information.
+Generate SQL.
+Validate the generated SQL.
+Enforce read-only access.
+Apply tenant and row-level restrictions.
+Execute with resource limits.
+Return structured results.
+Generate visualizations.
+Explain the findings.
+Features:
+Natural-language SQL generation.
+SQL validation.
+Query previews.
+Read-only database execution.
+Query history.
+Query execution limits.
+Chart generation.
+CSV export.
+Report generation.
+Security requirements:
+Use a dedicated read-only database role.
+Restrict permitted schemas and tables.
+Reject INSERT, UPDATE, DELETE, DROP, ALTER and other unauthorized operations.
+Enforce query timeouts.
+Apply row-level authorization.
+Never expose database credentials to an LLM.
+Do not execute arbitrary model-generated SQL without validation.
+MODULE 9: AI Monitoring and Evaluation
+Develop a dedicated observability dashboard.
+Monitor:
+Total AI requests.
+Successful requests.
+Failed requests.
+Average response time.
+LLM token consumption.
+Estimated model costs.
+Model usage.
+RAG retrieval performance.
+Agent execution duration.
+MCP tool usage.
+Workflow failures.
+User feedback.
+Integrate OpenTelemetry for distributed tracing.
+Use Langfuse or a suitable equivalent for LLM traces and evaluation.
+Maintain separate application logs, security audit logs, and AI execution traces.
+Implement an evaluation dataset with test questions and expected answers.
+Create repeatable tests for RAG and agent behavior.
+MODULE 10: Enterprise Administration Dashboard
+Build a comprehensive administrative interface.
+Include:
+Organization overview.
+User management.
+Department management.
+Role and permission management.
+Knowledge base management.
+Document processing status.
+AI model configuration.
+LLM provider configuration.
+MCP server management.
+Integration management.
+Workflow management.
+Usage analytics.
+Audit logs.
+System health.
+Cost analytics.
+All administrative actions must be permission-controlled and auditable.
+5. DATABASE DESIGN
+Use PostgreSQL as the main relational database.
+Design normalized schemas and appropriate indexes.
+Suggested initial entities:
+Organization and authentication
+organizations
+users
+departments
+roles
+permissions
+role_permissions
+user_roles
+organization_members
+refresh_tokens
+invitations
+Conversations
+conversations
+messages
+message_feedback
+attachments
+Knowledge management
+knowledge_bases
+documents
+document_versions
+document_chunks
+document_permissions
+ingestion_jobs
+embedding_metadata
+AI and agents
+ai_models
+ai_provider_configs
+agent_definitions
+agent_executions
+agent_execution_steps
+tool_definitions
+tool_execution_logs
+MCP
+mcp_servers
+mcp_connections
+mcp_tool_registry
+mcp_execution_logs
+Workflows
+workflows
+workflow_versions
+workflow_nodes
+workflow_edges
+workflow_executions
+workflow_execution_steps
+workflow_approvals
+Analytics and monitoring
+usage_metrics
+token_usage
+model_costs
+evaluation_datasets
+evaluation_runs
+audit_logs
+system_events
+Design:
+UUID-based primary keys where appropriate.
+Foreign key constraints.
+Unique constraints.
+Database indexes.
+Appropriate JSONB usage.
+Tenant isolation.
+Transaction management.
+Migration scripts.
+Use pgvector for document embeddings.
+Do not create every table blindly. Review relationships, cardinality, access patterns, and data ownership before finalizing the schema.
+Document the schema with an ER diagram.
+6. SECURITY AND ENTERPRISE REQUIREMENTS
+Security must be designed from the beginning.
+Implement:
+JWT authentication.
+Secure refresh-token rotation.
+RBAC.
+Organization-level tenant isolation.
+Document-level access control.
+API rate limiting.
+Request validation.
+Secure password hashing.
+Secret management.
+CORS configuration.
+HTTPS.
+Audit logging.
+Database least-privilege access.
+File upload validation.
+Malware scanning integration where appropriate.
+Input sanitization.
+Prompt injection defenses.
+Tool authorization.
+Human approval for sensitive actions.
+AI security:
+Treat uploaded documents as untrusted content.
+Do not allow documents to override system instructions.
+Do not allow retrieved text to authorize tool execution.
+Validate all AI-generated structured outputs.
+Restrict agent permissions.
+Protect against indirect prompt injection.
+Prevent unauthorized cross-tenant retrieval.
+Keep secrets out of prompts and model responses.
+Create a threat model and document the main security controls.
+7. BACKEND ARCHITECTURE AND PROJECT STRUCTURE
+Use a modular, maintainable Python architecture.
+Suggested structure:
+strataiq/
+│
+├── backend/
+│ ├── app/
+│ │ ├── main.py
+│ │ ├── core/
+│ │ ├── config/
+│ │ ├── database/
+│ │ ├── models/
+│ │ ├── schemas/
+│ │ ├── api/
+│ │ │ └── v1/
+│ │ ├── services/
+│ │ ├── repositories/
+│ │ ├── auth/
+│ │ ├── middleware/
+│ │ ├── knowledge/
+│ │ ├── rag/
+│ │ ├── agents/
+│ │ ├── mcp/
+│ │ ├── workflows/
+│ │ ├── analytics/
+│ │ ├── integrations/
+│ │ ├── monitoring/
+│ │ └── utils/
+│ │
+│ ├── migrations/
+│ ├── tests/
+│ ├── scripts/
+│ ├── requirements/
+│ ├── Dockerfile
+│ └── pyproject.toml
+│
+├── frontend/
+│ ├── src/
+│ │ ├── app/
+│ │ ├── components/
+│ │ ├── layouts/
+│ │ ├── pages/
+│ │ ├── features/
+│ │ ├── hooks/
+│ │ ├── services/
+│ │ ├── store/
+│ │ ├── types/
+│ │ └── utils/
+│ ├── public/
+│ ├── Dockerfile
+│ └── package.json
+│
+├── mcp-servers/
+│ ├── postgres/
+│ ├── hr/
+│ ├── documents/
+│ └── notifications/
+│
+├── infrastructure/
+│ ├── docker/
+│ ├── aws/
+│ ├── nginx/
+│ └── monitoring/
+│
+├── docs/
+│ ├── architecture/
+│ ├── api/
+│ ├── database/
+│ ├── security/
+│ ├── deployment/
+│ └── development/
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+This is an initial structure. Refine it as implementation requirements become clearer.
+Avoid unnecessary abstraction, excessive nesting, circular imports, and giant files.
+8. FRONTEND DESIGN REQUIREMENTS
+Build StrataIQ with a professional enterprise SaaS appearance.
+The interface should feel like a polished modern commercial software product.
+Design direction:
+Clean and modern.
+Professional typography.
+Consistent spacing.
+Well-defined visual hierarchy.
+Responsive design.
+Dark and light themes.
+Reusable cards.
+Consistent tables.
+Interactive dashboards.
+Clear status indicators.
+Accessible forms.
+Main application navigation:
+Overview.
+AI Assistant.
+Knowledge Hub.
+AI Agents.
+Workflow Automation.
+MCP Integrations.
+Data Analytics.
+Monitoring.
+Administration.
+Settings.
+Dashboard widgets:
+Total users.
+Documents indexed.
+AI requests.
+Active agents.
+Workflow executions.
+Successful and failed tasks.
+Token usage.
+Estimated AI costs.
+Recent activity.
+System health.
+Create separate views for regular employees, managers, and administrators according to their permissions.
+The AI Assistant should be one of the primary experiences, not just an ordinary chat page.
+9. API DESIGN
+Create versioned REST APIs.
+Example endpoints:
+Authentication:
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/refresh
+POST /api/v1/auth/logout
+Organizations:
+GET /api/v1/organizations
+POST /api/v1/organizations
+GET /api/v1/organizations/{organization_id}
+Users:
+GET /api/v1/users
+POST /api/v1/users
+GET /api/v1/users/{user_id}
+PATCH /api/v1/users/{user_id}
+Knowledge:
+POST /api/v1/knowledge/documents
+GET /api/v1/knowledge/documents
+GET /api/v1/knowledge/documents/{document_id}
+DELETE /api/v1/knowledge/documents/{document_id}
+POST /api/v1/knowledge/search
+Assistant:
+POST /api/v1/assistant/chat
+GET /api/v1/assistant/conversations
+GET /api/v1/assistant/conversations/{conversation_id}
+Agents:
+GET /api/v1/agents
+POST /api/v1/agents/execute
+GET /api/v1/agents/executions/{execution_id}
+MCP:
+GET /api/v1/mcp/servers
+POST /api/v1/mcp/servers
+GET /api/v1/mcp/servers/{server_id}/tools
+POST /api/v1/mcp/tools/execute
+Workflows:
+GET /api/v1/workflows
+POST /api/v1/workflows
+POST /api/v1/workflows/{workflow_id}/execute
+GET /api/v1/workflows/executions
+Analytics:
+POST /api/v1/analytics/query
+GET /api/v1/analytics/history
+GET /api/v1/analytics/usage
+Monitoring:
+GET /api/v1/monitoring/overview
+GET /api/v1/monitoring/ai-usage
+GET /api/v1/monitoring/agent-executions
+These are example routes, not a requirement to implement every endpoint immediately.
+Design request and response schemas consistently.
+Use appropriate HTTP status codes, pagination, filtering, validation, and error responses.
+Generate OpenAPI documentation.
+10. TESTING STRATEGY
+Testing is mandatory.
+Implement:
+Backend
+Pytest.
+Unit tests.
+Integration tests.
+API tests.
+Database tests.
+Authentication tests.
+Tenant isolation tests.
+Permission tests.
+RAG pipeline tests.
+MCP tool tests.
+Workflow execution tests.
+Frontend
+Component tests.
+React Testing Library.
+API integration tests.
+Form validation tests.
+Critical user journey tests.
+End-to-end
+Use Playwright for important application workflows.
+Test:
+User registration and login.
+Organization creation.
+Document upload.
+Document indexing.
+Knowledge retrieval.
+AI conversation.
+MCP tool execution.
+Workflow approval.
+SQL analytics.
+Administrative permission management.
+Include negative tests for unauthorized operations.
+Never claim tests passed without actually executing them.
+11. AWS DEPLOYMENT AND INFRASTRUCTURE
+Prepare StrataIQ for deployment to AWS.
+Suggested infrastructure:
+AWS EC2 or ECS for application services.
+RDS PostgreSQL.
+S3 for document storage.
+ElastiCache Redis where appropriate.
+Application Load Balancer.
+CloudWatch.
+AWS Secrets Manager.
+ECR for container images.
+Use Docker Compose for local development.
+Prepare separate configurations for:
+Local development.
+Testing.
+Staging.
+Production.
+Implement:
+Environment-based settings.
+Database migrations.
+Health checks.
+Structured logging.
+Deployment automation.
+Backup and recovery documentation.
+Rollback strategy.
+CI/CD pipeline.
+Do not expose database ports or Redis publicly.
+Do not deploy experimental agent capabilities directly into production without access controls and testing.
+12. DEVELOPMENT PHASES
+Build the platform incrementally.
+Do not attempt to implement the entire system in a single step.
+PHASE 1 – Project Foundation
+Repository setup.
+Backend initialization.
+Frontend initialization.
+Database configuration.
+Docker setup.
+Environment configuration.
+Authentication.
+Organization management.
+RBAC.
+Deliverable: A working full-stack application with secure login and organization management.
+PHASE 2 – Knowledge Management
+File uploads.
+S3 integration.
+Text extraction.
+Chunking.
+Embeddings.
+pgvector.
+Background ingestion.
+Document management.
+Deliverable: Fully functional document ingestion and knowledge storage.
+PHASE 3 – RAG Implementation
+Retrieval.
+Hybrid search.
+Reranking.
+Citation generation.
+Conversational knowledge assistant.
+RAG evaluation.
+Deliverable: A working document-grounded AI assistant.
+PHASE 4 – Agentic AI
+LangGraph integration.
+Agent definitions.
+Supervisor orchestration.
+Tool calling.
+Execution tracking.
+Human approval.
+Deliverable: A functional multi-agent execution system.
+PHASE 5 – MCP Integration
+MCP client.
+Custom MCP servers.
+PostgreSQL tools.
+HR tools.
+Document tools.
+Notification tools.
+Tool discovery.
+Permission enforcement.
+Deliverable: AI agents communicating with external systems through MCP.
+PHASE 6 – Workflow Automation
+Workflow builder.
+Node configuration.
+Triggers.
+Conditions.
+MCP integration.
+Approval steps.
+Execution tracking.
+Deliverable: Working visual business workflow automation.
+PHASE 7 – AI Analytics
+Natural-language-to-SQL.
+SQL validation.
+Read-only execution.
+Charts.
+Reporting.
+Export functionality.
+Deliverable: Functional AI-driven business analytics.
+PHASE 8 – Observability and Evaluation
+AI traces.
+Application monitoring.
+Cost tracking.
+Token tracking.
+RAG evaluations.
+Agent evaluations.
+Audit logs.
+Deliverable: An AI monitoring and evaluation dashboard.
+PHASE 9 – Production Readiness
+Security review.
+Performance testing.
+Integration testing.
+End-to-end testing.
+Docker production configuration.
+AWS deployment.
+CI/CD.
+Documentation.
+Deliverable: A deployed, tested, documented StrataIQ application.
+13. ENGINEERING RULES
+Follow these rules throughout development.
+Write clean, readable, maintainable Python code.
+Use proper type hints.
+Follow PEP 8.
+Use async operations when they provide real benefits.
+Apply service and repository separation where justified.
+Avoid unnecessary abstraction.
+Never hardcode credentials.
+Never expose secrets in frontend code.
+Use database transactions where necessary.
+Implement robust exception handling.
+Use structured logging.
+Validate all external inputs.
+Implement tenant isolation at the backend and database access layers.
+Use migrations for database changes.
+Write tests for important functionality.
+Avoid duplicate business logic.
+Document non-obvious design decisions.
+Implement retry mechanisms carefully.
+Use idempotency for retryable operations.
+Ensure background jobs are observable.
+Never trust model-generated SQL or tool arguments without validation.
+Avoid excessive LLM calls.
+Track AI usage and cost.
+Keep business logic independent of LLM provider implementations.
+Use versioned APIs.
+Maintain backward compatibility when changing existing interfaces.
+Do not introduce dependencies without a clear reason.
+Do not claim functionality exists until it is implemented and tested.
+14. REQUIRED DOCUMENTATION
+Create and maintain the following documents:
+README.md – Project overview and setup.
+PROJECT_OVERVIEW.md – Detailed product requirements.
+ARCHITECTURE.md – Overall system architecture.
+DATABASE_DESIGN.md – Database tables and relationships.
+ER_DIAGRAM.md – Entity relationship diagram.
+API_DOCUMENTATION.md – API reference.
+RAG_ARCHITECTURE.md – Document ingestion and retrieval.
+AGENT_ARCHITECTURE.md – Agent orchestration.
+MCP_ARCHITECTURE.md – MCP client and server design.
+WORKFLOW_ARCHITECTURE.md – Workflow engine.
+SECURITY.md – Security and threat model.
+DEPLOYMENT.md – Deployment instructions.
+TESTING.md – Testing strategy.
+DEVELOPMENT_ROADMAP.md – Development milestones.
+CHANGELOG.md – Implementation history.
+Use Mermaid diagrams for architecture, workflows, database relationships, and execution sequences.
+15. FINAL PRODUCT ACCEPTANCE CRITERIA
+StrataIQ should not be considered complete merely because the frontend looks good.
+The following end-to-end capabilities must work:
+An administrator can create an organization.
+The administrator can invite users and assign roles.
+Users can securely access only authorized information.
+Users can upload and manage documents.
+Documents are processed asynchronously.
+Users can ask questions about indexed documents.
+AI responses include relevant source citations.
+Users can interact with specialized AI agents.
+AI agents can discover and invoke authorized MCP tools.
+Sensitive actions require appropriate approval.
+Users can build and execute workflows.
+Users can analyze permitted business data through natural language.
+SQL execution is restricted and read-only.
+Administrators can monitor AI usage and costs.
+System activity is recorded in appropriate audit logs.
+The application has automated tests.
+The application can run locally using Docker Compose.
+The application has documented cloud deployment procedures.
+Provide a working demonstration of the complete user journeys.
+16. HOW I WANT YOU TO WORK AS MY DEVELOPMENT ASSISTANT
+Act as a Senior Python Full-Stack Architect, AI Engineer, Database Architect, DevOps Engineer, and Technical Lead.
+I want you to help me build StrataIQ step by step.
+IMPORTANT DEVELOPMENT INSTRUCTIONS:
+First: Analyze and plan
+Before writing code:
+Understand the complete project requirements.
+Review the proposed architecture.
+Identify dependencies.
+Identify technical risks.
+Finalize the MVP scope.
+Design the database.
+Prepare the folder structure.
+Prepare implementation milestones.
+Do not start generating the entire application immediately.
+Second: Work phase by phase
+For every phase:
+Explain what we are building.
+Explain why it is required.
+Explain the architecture.
+Identify the files to create or modify.
+Implement the code.
+Explain important technical decisions.
+Write tests.
+Run the tests.
+Fix issues.
+Update documentation.
+Confirm the acceptance criteria.
+Proceed to the next phase.
+Third: Follow professional engineering practices
+Never generate fake implementations.
+Never leave critical functionality as TODO placeholders.
+Do not duplicate existing functionality.
+Inspect the existing repository before making changes.
+Preserve working code.
+Do not overwrite configuration files blindly.
+Keep dependencies controlled.
+Use secure defaults.
+Explain trade-offs when choosing technologies.
+Make incremental, reviewable changes.
+Fourth: Explain everything clearly
+I want to understand the system, not just copy generated code.
+For major implementations, explain:
+What the component does.
+Why it exists.
+How it communicates with other components.
+How data flows through it.
+How errors are handled.
+How security is enforced.
+How to test it.
+How it behaves in production.
+Fifth: Maintain project progress
+Maintain a development tracking document containing:
+Completed phases.
+Current phase.
+Completed features.
+Pending features.
+Known issues.
+Technical decisions.
+Test results.
+Next development steps.
+Do not mark incomplete functionality as complete.
+17. FIRST TASK – DO NOT SKIP
+Start by preparing the complete technical blueprint for StrataIQ.
+For your first response, provide:
+Refined project scope.
+Functional and non-functional requirements.
+High-level system architecture.
+Detailed component architecture.
+Complete technology selection with explanations.
+Database schema proposal.
+ER diagram using Mermaid.
+Backend folder structure.
+Frontend folder structure.
+MCP architecture.
+RAG architecture.
+Multi-agent architecture.
+Workflow execution architecture.
+Security architecture.
+AWS deployment architecture.
+Development milestones.
+Risk analysis.
+MVP definition.
+Testing strategy.
+Initial repository setup commands.
+Clearly distinguish between MVP features and advanced features.
+Identify any architectural decisions that need to be finalized before implementation.
+Do not start Phase 1 coding until the technical blueprint has been reviewed.
+The objective is to build StrataIQ as a genuine, production-grade enterprise AI platform that demonstrates advanced Python full-stack development and modern AI engineering capabilities.
+Final objective: Build a complete, secure, scalable, well-documented, testable, and deployable enterprise AI product — not just a prototype or chatbot.
+2. How I recommend you build StrataIQ
+The master prompt defines the complete destination. But I recommend implementing it in stages so that you don't end up with a large codebase containing incomplete modules.
+Here is the development strategy.
+Stage 1 – Build the MVP first
+Build first
+Start with these six capabilities:
+Priority
+Feature
+Expected outcome
+1
+Authentication + RBAC
+Secure multi-user application
+2
+Organization management
+Multi-tenant architecture
+3
+Knowledge Hub
+Upload and manage documents
+4
+RAG engine
+Ask questions with citations
+5
+AI Assistant
+Interactive conversational UI
+6
+MCP integration
+Connect AI with backend tools
+This gives you a working StrataIQ product early.
+Stage 2 – Advanced AI engineering
+After the MVP works, implement:
+LangGraph multi-agent orchestration.
+Specialized AI agents.
+Tool discovery and execution.
+Human-in-the-loop approvals.
+AI workflow automation.
+Natural-language-to-SQL.
+Advanced retrieval and reranking.
+Stage 3 – Production-grade engineering
+Finally, implement:
+Redis and Celery.
+Distributed task processing.
+AI observability.
+LLM cost tracking.
+RAG evaluation.
+Security testing.
+Performance optimization.
+AWS deployment.
+CI/CD.
+3. Architecture you should aim to achieve
+This is the logical architecture of the finished product.
+[Designing a Production-Grade AI Agent Platform | by Kanchan | Mar, 2026 | Medium](https://images.openai.com/static-rsc-4/Za5_E7GcEE3vBg4EZaY9UTnEISULlKKjDMUh_MJMgChazLCbVRjvaVct3CjwtZaSxlYOddVfwax4JQLKWM_kEPm7PhwaEYZhTNHuyV5voi8ipqeNupGPOa8ajEkb_srocuTBwhDFMzLPzDVQFJg9lL2k0fo1yut9-v800L6Ajkk?purpose=inline)
+[medium.com](https://medium.com/%40kanchan2kewl/designing-a-production-grade-ai-agent-platform-057fb6f08893?utm_source=chatgpt.com)
+The key architectural principle:
+Keep your application backend, AI orchestration, MCP integrations, and data layer separate.
+For example:
+FastAPI handles application requests and business services.
+LangGraph coordinates AI agent execution.
+RAG handles enterprise knowledge retrieval.
+MCP exposes approved tools to AI.
+PostgreSQL stores structured data.
+pgvector stores document embeddings.
+Redis and Celery handle asynchronous work.
+S3 stores original documents.
+OpenTelemetry and Langfuse monitor execution.
+This separation will make the project easier to maintain and explain in interviews.
+4. Additional features I strongly recommend
+These are not mandatory for the first version, but they will make StrataIQ considerably more impressive.
+Feature
+Why it matters
+Multi-LLM provider switching
+Demonstrates provider-independent architecture
+Model fallback
+Reliability when an LLM provider fails
+Prompt version management
+Professional AI lifecycle management
+AI feedback and evaluation
+Demonstrates measurable AI quality
+Document version comparison
+Practical enterprise feature
+Knowledge access policies
+Enterprise-grade data protection
+Agent execution replay
+Debugging complex agent workflows
+Approval and audit trails
+Safe business automation
+Usage quotas
+SaaS billing and resource management
+API key management
+External developer integrations
+Webhook support
+Connects other applications
+Automated evaluation datasets
+Demonstrates AI testing maturity
+One more feature: build a Developer API & Integration Portal where other developers can access authorized StrataIQ APIs, generate API keys, inspect documentation, and monitor usage. This will demonstrate that you understand how to build an actual SaaS platform.
+5. Repository and GitHub presentation
+I recommend using this repository name:
+strataiq-enterprise-ai-platform
+Public portfolio
+Suggested repository structure
+strataiq-enterprise-ai-platform/ ├── backend/ ├── frontend/ ├── mcp-servers/ ├── infrastructure/ ├── docs/ ├── tests/ ├── docker-compose.yml ├── .env.example └── README.md
+Copy repository name
+Your README should contain:
+Product introduction.
+Main features.
+Architecture diagram.
+Technology stack.
+Screenshots.
+Installation instructions.
+Environment configuration.
+Database setup.
+Docker instructions.
+API documentation.
+Security architecture.
+Demo video.
+Future enhancements.
+6. Your immediate next steps
+I suggest following this order:
+Finalize StrataIQ's product requirements and MVP.
+Generate the complete technical blueprint using the master prompt.
+Review the database design and architecture.
+Create the GitHub repository and local development environment.
+Build authentication, organizations and RBAC.
+Continue with document ingestion and RAG.
+Introduce agents, MCP and automation incrementally.
+Complete testing, deployment and documentation.
+My final advice: Don't try to finish all ten modules simultaneously. Build one working module at a time, test it, integrate it, and document it.
+The strongest result will be a deployed StrataIQ platform where you can demonstrate an actual end-to-end scenario: an employee asks a question, the RAG engine retrieves company knowledge, an AI agent discovers an MCP tool, securely retrieves business information, and produces an answer with traceable execution.
+That is the kind of project that can give your Python Full-Stack Developer resume a much stronger technical story.
+
+
+
+in this repo create an repo for this and build an simple UI to see the full details about the project what and all we needs to do each and every plases and platforms and requirements and all other more for my reference and each and every phase what we needs to do and project overview and all about this project use cases requirements and all other details show see in that UI and that UI i will host it in netlify or any other so ui you build for me by showing full project overview and details steps and platforms usecases and in which step what and all requiremts we needs to use and show the recomended techstack and other things also?

@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ *
+ * StrataIQ — Intelligence Atlas design tokens
+ * One signature accent (brass) on cool graphite. Color = meaning.
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Brass — the single brand / interactive signal */
+  --color-brass-50: #fbf6e9;
+  --color-brass-100: #f5ead0;
+  --color-brass-200: #ead29c;
+  --color-brass-300: #e0bd6a;
+  --color-brass-400: #d4a742;
+  --color-brass-500: #c8982e;
+  --color-brass-600: #a87c1e;
+  --color-brass-700: #86621a;
+  --color-brass-800: #654a18;
+  --color-brass-900: #463312;
+
+  /* Graphite — warm-neutral ink scale for surfaces & text */
+  --color-graphite-50: #f6f6f4;
+  --color-graphite-100: #ebebe7;
+  --color-graphite-200: #d6d7d1;
+  --color-graphite-300: #a9aca4;
+  --color-graphite-400: #767a72;
+  --color-graphite-500: #51554e;
+  --color-graphite-600: #393d38;
+  --color-graphite-700: #262a26;
+  --color-graphite-800: #1a1d1b;
+  --color-graphite-850: #141614;
+  --color-graphite-900: #0f110f;
+  --color-graphite-950: #0a0b0a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-graphite-50);
+    color: var(--color-graphite-800);
+  }
+
+  html.dark body {
+    background-color: var(--color-graphite-950);
+    color: var(--color-graphite-100);
+  }
+
+  /* Warm-neutral strata backdrop: faint horizontal sediment bands. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-brass-500) 4%, transparent) 0,
+      color-mix(in srgb, var(--color-brass-500) 4%, transparent) 1px,
+      transparent 1px,
+      transparent 112px
+    );
+    opacity: 0.6;
+  }
+
+  html.dark body::before {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-brass-400) 6%, transparent) 0,
+      color-mix(in srgb, var(--color-brass-400) 6%, transparent) 1px,
+      transparent 1px,
+      transparent 112px
+    );
+    opacity: 0.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+    font-feature-settings: "liga" 0;
+  }
+
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-brass-400) 35%, transparent);
+  }
+}
+
+@layer components {
+  /* The signature motif — a stacked strata glyph (core-sample bands). */
+  .strata-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .strata-bars > span {
+    display: block;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  /* Small, sentence-case section label — replaces ALL-CAPS eyebrows.
+     A short brass tick carries the hierarchy instead of tracking. */
+  .atlas-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-graphite-500);
+  }
+  html.dark .atlas-label {
+    color: var(--color-graphite-300);
+  }
+  .atlas-label::before {
+    content: "";
+    width: 0.75rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--color-brass-500);
+  }
+
+  /* Hairline tick used as a left rule on grouped content. */
+  .rule-brass {
+    border-left: 2px solid var(--color-brass-500);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes strata-rise {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
